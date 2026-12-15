@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Mismo tema que eligió el visitante en el sitio
+    try { if (localStorage.getItem('o4cpTheme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+  </script>
   <title>Página no encontrada — Only 4 Creative People</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1b1b1b">
@@ -21,6 +25,13 @@
       --text-primary: #f0f0f0;
       --text-secondary: #b0b0b0;
       --accent: #ffffff;
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f5f3f1;
+      --text-primary: #1b1b1b;
+      --text-secondary: #5f5b57;
+      --accent: #1b1b1b;
     }
 
     *, *::before, *::after {
@@ -56,6 +67,10 @@
       height: 30px;
       width: auto;
     }
+
+    .logo .logo-oscuro { display: none; }
+    :root[data-theme="light"] .logo .logo-claro { display: none; }
+    :root[data-theme="light"] .logo .logo-oscuro { display: block; }
 
     @media (max-width: 768px) {
       .logo img { height: 22px; }
@@ -144,18 +159,44 @@
 <body>
 
   <header class="header">
-    <a href="/" class="logo"><img src="/img/logo-o4cp-horizontal.svg" alt="Only 4 Creative People" width="928" height="90"></a>
+    <a href="/" class="logo" aria-label="Only 4 Creative People">
+      <img class="logo-claro" src="/img/logo-o4cp-horizontal.svg" alt="" width="928" height="90">
+      <img class="logo-oscuro" src="/img/logo-o4cp-horizontal-negro.svg" alt="" width="928" height="90">
+    </a>
   </header>
 
   <main class="main">
     <div class="label">Error 404</div>
-    <h1>Esta página<br><em>no existe</em></h1>
-    <p>Puede que el enlace esté mal escrito o que la página ya no esté disponible. Vuelve al inicio o escríbenos directo por WhatsApp.</p>
+    <h1 id="titulo404">Esta página<br><em>no existe</em></h1>
+    <p id="texto404">Puede que el enlace esté mal escrito o que la página ya no esté disponible. Vuelve al inicio o escríbenos directo por WhatsApp.</p>
     <div class="actions">
-      <a href="/" class="btn btn-solid">Volver al inicio</a>
+      <a href="/" class="btn btn-solid" id="inicio404">Volver al inicio</a>
       <a href="https://wa.me/528120107377" target="_blank" rel="noopener" class="btn">WhatsApp</a>
     </div>
   </main>
+
+  <script>
+    // Mismo idioma que eligió el visitante en el sitio (o el de su navegador)
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem('o4cpLang'); } catch (e) {}
+      if (lang !== 'es' && lang !== 'en') {
+        var esp = ['es', 'ca', 'gl', 'eu', 'pt'];
+        var lista = navigator.languages || [navigator.language || 'es'];
+        lang = 'en';
+        for (var i = 0; i < lista.length; i++) {
+          if (esp.indexOf(String(lista[i]).toLowerCase().split('-')[0]) !== -1) { lang = 'es'; break; }
+        }
+        if (/bot|crawl|spider|slurp|lighthouse|inspectiontool/i.test(navigator.userAgent)) lang = 'es';
+      }
+      if (lang !== 'en') return;
+      document.documentElement.lang = 'en';
+      document.title = 'Page not found — Only 4 Creative People';
+      document.getElementById('titulo404').innerHTML = 'This page<br><em>doesn’t exist</em>';
+      document.getElementById('texto404').textContent = 'The link may be mistyped or the page is no longer available. Go back home or message us directly on WhatsApp.';
+      document.getElementById('inicio404').textContent = 'Back to home';
+    })();
+  </script>
 
 </body>
 </html>
